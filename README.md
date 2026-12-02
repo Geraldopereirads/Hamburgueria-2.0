@@ -10,6 +10,14 @@ Embora tenha sido desenvolvido como projeto acadêmico, foi uma oportunidade imp
 
 ---
 
+> Observação:
+>
+> Este projeto foi desenvolvido durante a minha formação Full-Stack na Kenzie Academy Brasil. O backend utilizado para autenticação e gerenciamento dos produtos era disponibilizado pela própria instituição para fins educacionais e atualmente não se encontra mais disponível.
+>
+> O código-fonte deste repositório contempla todo o frontend desenvolvido durante o projeto.
+
+---
+
 ## Tecnologias utilizadas
 
 - React
