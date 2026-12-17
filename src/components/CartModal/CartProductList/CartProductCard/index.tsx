@@ -10,8 +10,8 @@ const CartProductCard = () => {
 
   return (
     <>
-      {carCart.map((card) => (
-        <StyledCartProductCard key={card.id}>
+      {carCart.map((card, index) => (
+        <StyledCartProductCard key={`${card.id}-${index}`}>
           <div className='imageBox'>
             <img src={card.img} alt='Hamburguer' />
           </div>

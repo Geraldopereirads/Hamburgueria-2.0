@@ -9,9 +9,10 @@ const App = () => (
     <Router />
     <ToastContainer
       position='top-right'
-      autoClose={1000}
+      autoClose={1500}
       hideProgressBar={false}
-      newestOnTop={false}
+      newestOnTop
+      limit={1}
       closeOnClick
       rtl={false}
       pauseOnFocusLoss
@@ -19,8 +20,6 @@ const App = () => (
       pauseOnHover
       theme='light'
     />
-    {/* Same as */}
-    <ToastContainer />
   </>
 );
 
