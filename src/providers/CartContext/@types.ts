@@ -16,6 +16,7 @@ export interface ICarCart {
 export interface ICartContext {
   openModal: boolean;
   setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
+  cartFeedback: string;
   cart: ICart[];
   setCart: React.Dispatch<React.SetStateAction<ICart[]>>;
   carCart: ICarCart[];

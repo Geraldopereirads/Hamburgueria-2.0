@@ -1,5 +1,4 @@
-import { toast } from 'react-toastify';
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useRef, useState } from 'react';
 import { ICarCart, ICart, ICartContext } from './@types';
 import { IDefaultProviderProps } from '../UserContext/@types';
 import { api } from '../../services/api';
@@ -12,6 +11,8 @@ export const CartProvider = ({ children }: IDefaultProviderProps) => {
   const [search, setSearch] = useState('');
   const [openModal, setOpenModal] = useState(false);
   const [cart, setCart] = useState<ICart[]>([]);
+  const [cartFeedback, setCartFeedback] = useState('');
+  const cartFeedbackTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [carCart, setCarCart] = useState<ICarCart[]>(
     localStorageCard ? JSON.parse(localStorageCard) : []
   );
@@ -25,6 +26,28 @@ export const CartProvider = ({ children }: IDefaultProviderProps) => {
   const total = carCart.reduce(
     (accumulator, product) => accumulator + product.price,
     0
+  );
+
+  const showCartFeedback = (message: string) => {
+    setCartFeedback(message);
+
+    if (cartFeedbackTimeout.current) {
+      clearTimeout(cartFeedbackTimeout.current);
+    }
+
+    cartFeedbackTimeout.current = setTimeout(() => {
+      setCartFeedback('');
+      cartFeedbackTimeout.current = null;
+    }, 1800);
+  };
+
+  useEffect(
+    () => () => {
+      if (cartFeedbackTimeout.current) {
+        clearTimeout(cartFeedbackTimeout.current);
+      }
+    },
+    []
   );
 
   useEffect(() => {
@@ -51,19 +74,27 @@ export const CartProvider = ({ children }: IDefaultProviderProps) => {
   }, [carCart]);
 
   const addCart = (card: ICarCart) => {
-    setCarCart([...carCart, card]);
-    toast.success('Produto adicionado ao carrinho com sucesso!');
+    setCarCart((currentCart) => [...currentCart, card]);
+    showCartFeedback('Produto adicionado ao carrinho com sucesso!');
   };
 
   const removeCart = (cardId: number) => {
-    const newTeam = carCart.filter((card) => card.id !== cardId);
-    setCarCart(newTeam);
-    toast.success('Produto removido do carrinho com sucesso!');
+    setCarCart((currentCart) => {
+      const productIndex = currentCart.findIndex((card) => card.id === cardId);
+
+      if (productIndex === -1) {
+        return currentCart;
+      }
+
+      return [
+        ...currentCart.slice(0, productIndex),
+        ...currentCart.slice(productIndex + 1),
+      ];
+    });
   };
 
   const removeAllFoods = () => {
     setCarCart([]);
-    toast.success('Todos os produtos foram removidos do carrinho com sucesso!');
   };
 
   return (
@@ -71,6 +102,7 @@ export const CartProvider = ({ children }: IDefaultProviderProps) => {
       value={{
         openModal,
         setOpenModal,
+        cartFeedback,
         cart,
         setCart,
         carCart,

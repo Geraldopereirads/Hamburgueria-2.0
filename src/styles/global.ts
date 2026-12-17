@@ -18,4 +18,17 @@ export const GlobalStyles = createGlobalStyle`
     display: unset;
     position: unset;
   }
+
+  .Toastify__toast {
+    border-radius: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .Toastify__toast-container {
+      width: calc(100vw - 24px);
+      left: 12px;
+      right: 12px;
+      padding: 0;
+    }
+  }
 `;
